@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurulumsuz Ekran & Kamera Kaydedici</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎥 Ekran &amp; Kamera Kaydedici</h1>
+    <p class="badge">🔒 Kurulum yok · Filigran yok · Süre sınırı yok · Sunucuya yüklenmez</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <div class="grid">
+        <label>Kayıt Modu
+          <select id="mode">
+            <option value="screen">🖥️ Sadece Ekran</option>
+            <option value="pip">🖥️+📷 Ekran + Kamera (Köşe)</option>
+            <option value="cam">📷 Sadece Kamera</option>
+          </select>
+        </label>
+        <label>FPS
+          <select id="fps">
+            <option value="30" selected>30 FPS (Standart)</option>
+            <option value="60">60 FPS (Akıcı)</option>
+          </select>
+        </label>
+        <label class="chk"><input type="checkbox" id="mic" checked> 🎙️ Mikrofon Sesi</label>
+        <label class="chk"><input type="checkbox" id="sys-audio" checked> 🔊 Sistem / Sekme Sesi</label>
+      </div>
+
+      <div class="bar">
+        <div class="timer"><span id="dot" class="dot"></span><b id="elapsed">00:00</b></div>
+        <div class="actions">
+          <button id="btn-start" class="btn primary">⏺ Kaydı Başlat</button>
+          <button id="btn-pause" class="btn" disabled>⏸ Duraklat</button>
+          <button id="btn-stop" class="btn danger" disabled>⏹ Durdur</button>
+        </div>
+      </div>
+      <p id="status" class="muted"></p>
+    </section>
+
+    <section class="panel preview-box">
+      <video id="preview" autoplay muted playsinline></video>
+      <video id="playback" controls playsinline hidden></video>
+      <div id="dl-bar" class="actions" hidden>
+        <a id="btn-dl" class="btn primary" download="kayit.webm">⬇ Kaydı İndir</a>
+        <button id="btn-reset" class="btn">Yeni Kayıt</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Burak Köse · Plate Medya Prodüksiyon · <a href="https://github.com/buurakosee/screen-recorder" target="_blank" rel="noopener">GitHub</a></footer>
+  <script src="utils.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
